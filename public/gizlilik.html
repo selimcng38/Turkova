@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Gizlilik, Türkova</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7a0d22"><link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800..900&family=Figtree:wght@400..800&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#fbf5e9;font:17px/1.6 Figtree,system-ui,sans-serif}
+header{background:#7a0d22;padding:14px max(18px,calc(50vw - 340px)) 30px}header a{display:inline-flex;align-items:center;gap:11px;color:#d4af37;font:900 21px/1 Archivo,Figtree,sans-serif;letter-spacing:.02em;text-decoration:none}header img{width:36px;height:auto;display:block}
+h1{font:900 clamp(26px,7vw,40px)/1.1 Archivo,Figtree,sans-serif;margin:30px 0 0;letter-spacing:-.01em}
+main{padding:14px max(18px,calc(50vw - 340px)) 70px}h2{font-size:20px;line-height:1.3;margin:32px 0 6px;color:#efd483}p{margin:0 0 10px;max-width:66ch;text-wrap:pretty}a{color:#efd483}:focus-visible{outline:3px solid #d4af37;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="logo.webp" width="461" height="720" alt="">TÜRKOVA</a><h1>Gizlilik</h1></header>
+<main>
+<h2>Giriş yapmadan</h2>
+<p>Tasarımların ve fotoğrafların yalnızca kendi tarayıcında durur. Bize hiçbiri gelmez.</p>
+<h2>Google ile girince</h2>
+<p>Google bize adını, e-posta adresini, profil resminin adresini ve hesabını tanımaya yarayan bir numara verir. Şifreni görmeyiz, Google’daki dosyalarına ya da postalarına erişemeyiz.</p>
+<p>Tasarımların ve yüklediğin fotoğraflar, başka cihazlarında da açılsın diye hesabına kaydedilir. Başka kullanıcılar bunları göremez. Siteyi işleten kişi teknik olarak veritabanına erişebilir.</p>
+<h2>Sihir kullanınca</h2>
+<p>Yazdığın istek, “Sihirle yaz”da ise seçtiğin yazı, yanıt üretmesi için Claude’u çalıştıran Anthropic’e gönderilir. Adın, e-postan ve fotoğrafların gönderilmez. Günlük sınır için o gün Sihir’i ne kadar kullandığını sayarız; bu sayı yaklaşık 40 gün sonra silinir.</p>
+<h2>Çerez</h2>
+<p>Tek bir çerez var: seni 180 gün girişli tutan oturum çerezi. Reklam ya da ziyaretçi takibi yok. Yazı tipleri ve giriş düğmesi Google’ın sunucularından yüklenir, bu sırada Google internet adresini görür.</p>
+<h2>Nerede durur</h2>
+<p>Site Vercel’de, veritabanı Neon’da çalışır. Bu sunucular yurt dışında olabilir.</p>
+<h2>Silmek istersen</h2>
+<p>Hesap menüsündeki “Hesabımı sil”, hesabını, bütün tasarımlarını ve fotoğraflarını hemen siler. Veritabanının kısa süreli yedeğinde birkaç saat daha kalabilir.</p>
+<p id="iletisim" hidden></p>
+</main>
+<script src="gizlilik.js"></script>
+</body>
+</html>
