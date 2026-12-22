@@ -62,11 +62,12 @@ Hepsi Vercel'de Environment Variables bölümüne yazılır, hiçbiri zorunlu de
 | `SIHIR_MODEL` | Kullanılan Claude modeli. Daha ucuzu: `claude-haiku-5-5` | `claude-sonnet-5-6` |
 | `KISI_MB` | Kişi başı fotoğraf ve tasarım alanı, MB | 100 |
 | `TOPLAM_MB` | Bütün fotoğraflar için alan, MB | 800 |
-| `ILETISIM` | Gizlilik sayfasında görünen iletişim adresi | görünmez |
+| `ILETISIM` | Sayfanın altında, gizlilik ve koşullar sayfalarında görünen iletişim adresi | görünmez |
 
 ## Sonradan
 
 - Kendi alan adını bağlarsan onu da Google'daki **Authorized JavaScript origins** listesine ekle.
+- Alan adın değişirse `public/index.html`, `public/robots.txt` ve `public/sitemap.xml` içindeki `turkovamtal.vercel.app` yazılarını da değiştir. Paylaşım görseli `public/paylas.jpg` dosyasıdır.
 - Vercel'in ücretsiz planı ticari olmayan siteler içindir.
 - Logoyu değiştirmek için `public/logo.webp`, `favicon.png` ve `simge-180.png` dosyalarını aynı adla değiştir.
 

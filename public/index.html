@@ -2,11 +2,15 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Türkova</title>
+<title>Türkova: ücretsiz tasarım yap</title>
 <meta name="description" content="Türkova: afiş, davetiye, sunum, hikâye ve gönderi tasarla. Yazılar, şekiller, fotoğraflar tuvalde; sonuç PNG, PDF ya da video.">
-<meta name="claude:search" content="Türkova (also written Turkova) is a Turkish-language graphic design editor in the browser, in the spirit of Canva. People pick a template or a blank size, then add text, shapes, photos, stickers, patterns, charts, QR codes and drawings on a canvas, and download PNG, JPG, PDF or video. Home screen: burgundy field with the black and gold jet logo, a gold paint bucket pouring black paint into a template gallery. Other names: poster maker, social media post maker, tasarım editörü, afiş yapma.">
+<meta name="claude:search" content="Türkova (also written Turkova) is a Turkish-language graphic design editor in the browser, in the spirit of Canva. People pick a template or a blank size, then add text, shapes, photos, stickers, patterns, charts, QR codes and drawings on a canvas, and download PNG, JPG, PDF or video. Home screen: a starry space sky with the black and gold jet logo and a gold paint bucket pouring blue sky; scrolling down enters the atmosphere, through the template gallery, to a sea of clouds. Other names: poster maker, social media post maker, tasarım editörü, afiş yapma.">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
-<meta name="theme-color" content="#7a0d22"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="simge-180.png">
+<meta name="theme-color" content="#05060d"><link rel="icon" href="favicon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://turkovamtal.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Türkova"><meta property="og:locale" content="tr_TR"><meta property="og:url" content="https://turkovamtal.vercel.app/">
+<meta property="og:title" content="Türkova: ücretsiz tasarım yap"><meta property="og:description" content="Afiş, davetiye, sunum, hikâye ve gönderi tasarla. PNG, PDF ya da video olarak indir.">
+<meta property="og:image" content="https://turkovamtal.vercel.app/paylas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Uzayda, atmosferin üzerinde altın bir boya kovası ve Türkova yazısı"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="simge-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800..900&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap">
 <style>
@@ -27,26 +31,37 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 <!-- ================= Ana sayfa ================= -->
 <style>
 #home{height:100%;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}
-.hero{--rx:46px;--u:.6;--ay:66px;position:relative;background:var(--bordo);color:#fff;overflow:hidden;padding:0 max(16px,calc(50vw - 600px)) 88px}
-.bar{display:flex;align-items:center;gap:8px;height:76px;position:relative;z-index:3}.bar .logo{margin-right:auto}claude-share:not(:defined){display:none}
-#acc{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;border-radius:14px;background:var(--bordo2);color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}#acc.t{padding:0 15px}#acc img,.av{width:44px;height:44px;border-radius:14px;object-fit:cover;display:block}.av{display:grid;place-items:center;background:var(--altin);color:#0a0a0a;font-weight:800;font-size:18px;flex:none}
-.logo{display:flex;align-items:center;gap:11px;font:900 21px/1 Archivo,Figtree,sans-serif;letter-spacing:.02em;color:var(--altin)}.logo img{display:block;width:36px;height:auto}
-claude-share{--claude-color:#fbf5e9;--claude-background:var(--bordo2);--claude-radius:14px;--claude-height:44px}
-.hero h1{position:relative;z-index:2;font:900 clamp(22px,7vw,30px)/1.08 Archivo,Figtree,sans-serif;letter-spacing:-.01em;padding:22px 0 24px;max-width:9.6em;text-wrap:balance}
-#ask{position:relative;z-index:2;display:flex;background:var(--bg);color:var(--ink);border-radius:20px;padding:6px;max-width:640px;box-shadow:0 8px 0 var(--bordo2)}
-#ask>span .i{align-self:center;margin-left:12px;color:var(--altin)}#q{flex:1;border:0;background:none;outline:0;padding:0 10px;height:48px;font-size:17px;-webkit-appearance:none}#q::placeholder{color:#a8938d}#q::-webkit-search-cancel-button{filter:invert(1) grayscale(1)}#ask:focus-within{outline:3px solid var(--altin);outline-offset:2px}
+/* gök: üstte siyah uzay, #atm'in kavisli kenarı atmosferin sınırı, altı bulutlara kadar açılan mavi */
+#home{background:#020308;--soft:rgba(4,10,30,.5);--line:rgba(4,10,30,.78);--mut:#d3e0f4;scrollbar-color:rgba(212,175,55,.6) transparent;scroll-padding-top:84px}
+#hic{position:relative;overflow:clip}#yildiz,#yildiz2{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0}#yildiz2{z-index:3}
+#bas{position:sticky;top:0;z-index:12;padding:0 max(16px,calc(50vw - 600px))}#bas::before{content:"";position:absolute;inset:0;background:rgba(3,5,14,.97);box-shadow:0 1px 0 rgba(212,175,55,.28);opacity:0;transition:opacity .2s}#bas.ac::before{opacity:1}
+.hero{--rx:46px;--u:.6;--ay:-10px;position:relative;color:#fff;padding:0 max(16px,calc(50vw - 600px)) 116px}
+.bar{display:flex;align-items:center;gap:8px;height:76px;position:relative}.bar .logo{margin-right:auto}claude-share:not(:defined){display:none}
+.bar nav{display:none;gap:4px;margin-right:10px}.bar nav a{display:flex;align-items:center;height:44px;padding:0 13px;border-radius:12px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}@media(hover:hover){.bar nav a:hover{color:var(--altin2);background:rgba(255,255,255,.07)}}
+@media(min-width:900px){.bar nav{display:flex}}
+#acc{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;border-radius:14px;background:var(--bordo);color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}#acc.t{padding:0 15px}#acc img,.av{width:44px;height:44px;border-radius:14px;object-fit:cover;display:block}.av{display:grid;place-items:center;background:var(--altin);color:#0a0a0a;font-weight:800;font-size:18px;flex:none}
+.logo{display:flex;align-items:center;gap:11px;font:900 21px/1 Archivo,Figtree,sans-serif;letter-spacing:.02em;color:var(--altin);text-decoration:none}.logo img{display:block;width:36px;height:auto}
+claude-share{--claude-color:#fbf5e9;--claude-background:var(--bordo);--claude-radius:14px;--claude-height:44px}
+.hero h1{position:relative;z-index:4;font:900 clamp(22px,7vw,30px)/1.08 Archivo,Figtree,sans-serif;letter-spacing:-.01em;padding:22px 0 12px;max-width:9.6em;text-wrap:balance}
+.alt1{position:relative;z-index:4;max-width:min(17em,calc(100vw - 118px));font-size:17px;line-height:1.45;color:#dfe6f5;margin-bottom:22px;text-wrap:pretty}
+#ask{position:relative;z-index:4;display:flex;background:var(--ink);color:#0a0a0a;border-radius:20px;padding:6px;max-width:640px;box-shadow:0 8px 0 var(--bordo)}
+#ask>span .i{align-self:center;margin-left:12px;color:var(--bordo)}#q{flex:1;border:0;background:none;outline:0;padding:0 10px;height:48px;font-size:17px;-webkit-appearance:none}#q{color-scheme:light}#q::placeholder{color:#6f5d58}#ask:focus-within{outline:3px solid var(--altin);outline-offset:2px}
 #ask .btn{height:48px;border-radius:15px}
-.ideas{position:relative;z-index:2;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px -16px 0;padding:0 16px}.ideas button{flex:none;min-height:40px;padding:0 15px;border-radius:12px;background:var(--bordo2);color:#fff;font-weight:600;font-size:15px}
+.ideas{position:relative;z-index:4;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px -16px 0;padding:0 16px}.ideas button{flex:none;min-height:40px;padding:0 15px;border-radius:12px;background:var(--bordo);color:#fff;font-weight:600;font-size:15px}
 .art{position:absolute;z-index:1;right:var(--rx);top:var(--ay);width:calc(300px*var(--u));height:calc(260px*var(--u));overflow:visible;transform:translateX(calc(96px*var(--u)))}
-/* kova ve boya gölü aynı --u ölçeğini kullanır; akış kovanın çiziminde, 46 birim geniş */
-.edge{position:absolute;z-index:1;bottom:-1px;right:calc(var(--rx) + 47px*var(--u) - 1000px*var(--u));width:calc(3400px*var(--u));height:calc(100px*var(--u));fill:var(--bg)}
-@media(min-width:761px){.hero{--rx:max(120px,calc(50vw - 470px));--u:1.2;--ay:52px;padding-bottom:130px}.hero h1{padding-top:40px;font-size:clamp(36px,4.7vw,60px)}.ideas{margin-inline:0;padding-inline:0;flex-wrap:wrap;max-width:720px}}
+@media(hover:hover){.ideas button:hover,#acc:hover{background:var(--bordo3)}}
+#alt{position:relative}#atm{position:absolute;inset:-46px -20vw 0;z-index:2;border-radius:50% 50% 0 0/clamp(54px,8.5vw,150px) clamp(54px,8.5vw,150px) 0 0;
+background:linear-gradient(180deg,#8fd0ff 0,#3f8fea 7px,#1d55b4 34px,#103a8c 110px,#0b2a6e 300px,#0d3583 28%,#13499f 52%,#1f63b6 74%,#3482cc 90%,#5aa3e0);
+box-shadow:0 -1px 3px #e6f6ff,0 -5px 16px rgba(134,204,255,.95),0 -18px 46px rgba(62,146,255,.6)}
+.isik{position:absolute;left:0;right:0;bottom:0;height:min(440px,82%);z-index:1;pointer-events:none;background:radial-gradient(130% 100% at 50% 100%,rgba(48,116,240,.62),rgba(42,102,232,.46) 18%,rgba(34,82,206,.27) 40%,rgba(26,60,168,.12) 65%,rgba(20,44,130,.035) 85%,transparent)}
+#alt>*:not(#atm){position:relative;z-index:4}
+@media(min-width:761px){.hero{--rx:max(120px,calc(50vw - 470px));--u:1.2;--ay:-24px;padding-bottom:150px}.alt1{max-width:28em;font-size:19px;margin-bottom:28px}.hero h1{max-width:11em;padding-top:40px;font-size:clamp(36px,4.7vw,60px)}.ideas{margin-inline:0;padding-inline:0;flex-wrap:wrap;max-width:720px}}
 @media(min-width:761px) and (max-width:1000px){.hero{--u:.95;--rx:70px}}
-.wrap{padding:0 max(16px,calc(50vw - 600px)) 48px}.wrap h2{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
-.lnk{min-height:44px;margin:-10px 0;font-size:15px;font-weight:700;color:var(--altin2)}.sec{margin-top:26px}.sec:first-child{margin-top:4px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.wrap{padding:clamp(48px,5.2vw,76px) max(16px,calc(50vw - 600px)) 40px}.wrap h2{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.lnk{min-height:44px;margin:-10px 0;font-size:15px;font-weight:700;color:var(--altin2)}.sec{margin-top:34px;scroll-margin-top:92px}.sec:first-child{margin-top:4px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .side{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px}
 @media(min-width:761px){.side{margin:0;padding-inline:2px}}
-.fmt{flex:none;align-self:start;width:104px;text-align:center;font-size:14px;font-weight:600;line-height:1.2}.fmt span{display:grid;place-items:center;height:96px;border-radius:18px;background:var(--soft);margin-bottom:8px}.fmt b{display:block;border:2.5px solid var(--ink);border-radius:5px;background:var(--panel);position:relative}.fmt b::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:var(--altin)}.fmt.cus b{border-style:dashed}.fmt.cus b::after{display:none}
+.fmt{flex:none;align-self:start;width:104px;text-align:center;font-size:14px;font-weight:600;line-height:1.2}.fmt span{display:grid;place-items:center;height:96px;border-radius:18px;background:var(--soft);margin-bottom:8px}.fmt b{display:block;border:2.5px solid var(--ink);border-radius:5px;background:#050b1f;position:relative}.fmt b::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:var(--altin)}.fmt.cus b{border-style:dashed}.fmt.cus b::after{display:none}
 @media(hover:hover){.fmt:hover span{background:var(--line)}}
 .filt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px}.filt button,.seg button{flex:none;min-height:40px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:600;font-size:15px}.filt button.on{background:var(--altin);color:#0a0a0a}
 .grid{columns:2;column-gap:12px}@media(min-width:620px){.grid{columns:3}}@media(min-width:900px){.grid{columns:4;column-gap:16px}}@media(min-width:1180px){.grid{columns:5}}
@@ -54,22 +69,56 @@ claude-share{--claude-color:#fbf5e9;--claude-background:var(--bordo2);--claude-r
 @media(hover:hover){.card canvas{transition:transform .16s}.card:hover canvas{transform:translateY(-3px)}}
 .mine{flex:none;width:148px;position:relative}.mine button.o{display:block;width:100%;text-align:left}.mine .th{display:grid;place-items:center;height:148px;border-radius:18px;background:var(--work);overflow:hidden}.mine canvas{max-width:88%;max-height:88%;border-radius:5px;box-shadow:0 3px 14px rgba(0,0,0,.55)}.mine span{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:7px 40px 0 2px;line-height:1.3}.mine small{color:var(--mut);font-size:13px;padding-left:2px}.mine .more{position:absolute;right:-4px;bottom:0;width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
 .note{color:var(--mut);font-size:14px;margin-top:6px}.none{padding:26px 0;color:var(--mut)}
+.araclar{display:grid;gap:10px;grid-template-columns:1fr}.araclar button{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px;border-radius:16px;background:var(--soft);font-weight:700;text-align:left}.araclar .i{width:28px;height:28px;color:var(--altin2)}@media(hover:hover){.araclar button:hover{background:var(--line)}}@media(min-width:620px){.araclar{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+.sss{max-width:760px}.sss details{border-bottom:1px solid rgba(255,255,255,.24)}.sss summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;font-weight:700;font-size:17px;cursor:pointer;list-style:none}.sss summary::-webkit-details-marker{display:none}.sss summary .i{width:20px;height:20px;color:var(--altin2);transition:transform .16s}.sss details[open] summary .i{transform:rotate(180deg)}.sss p{max-width:64ch;padding:0 34px 18px 0;text-wrap:pretty}
+#bulut{overflow:hidden;height:clamp(300px,37vw,720px);margin-top:12px;container-type:inline-size;pointer-events:none}#bulut img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}#jet{position:absolute;left:0;top:clamp(70px,13vw,220px);width:clamp(300px,38vw,620px);height:auto;transform:translateX(34cqw)}
+#dip{background:var(--bordo);color:var(--ink);padding:26px max(16px,calc(50vw - 600px)) 30px}#dip>svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(34px,4.6vw,76px);fill:var(--bordo);display:block}
+.dg{display:grid;gap:26px 20px;grid-template-columns:1fr 1fr}.dg>div:first-child{grid-column:1/-1}.dg p{max-width:30em;margin-top:12px;text-wrap:pretty}.dg h2{font-size:16px;font-weight:800;color:var(--altin2);margin-bottom:4px}.dg li a,.dg li button{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);text-decoration:none;font-weight:500;text-align:left}.dg ul{list-style:none;margin:0;padding:0}@media(hover:hover){.dg li a:hover,.dg li button:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--altin)}}
+@media(min-width:761px){.dg{grid-template-columns:1.7fr 1fr 1fr 1fr}.dg>div:first-child{grid-column:auto}}
+.son{display:flex;align-items:center;min-height:66px;margin-top:26px;padding-top:12px;border-top:1px solid rgba(251,245,233,.22);font-size:14px;color:#ecd9d3}.son a{color:inherit}
+#yuk{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:13;display:flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 12px;border-radius:15px;background:#05060d;color:var(--ink);box-shadow:0 0 0 1.5px rgba(212,175,55,.55),0 6px 20px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .18s,transform .18s,visibility .18s}#yuk.gor{opacity:1;visibility:visible;transform:none}#yuk .i{width:20px;height:20px;color:var(--altin)}#yuk span{display:block;text-align:left;font-size:13px;line-height:1.15;color:#c9d3e6;min-width:62px}#yuk b{display:block;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.atla{position:absolute;left:16px;top:-60px;z-index:20;background:var(--altin);color:#0a0a0a;font-weight:700;padding:12px 18px;border-radius:12px}.atla:focus{top:14px}::selection{background:var(--altin);color:#0a0a0a}
 </style>
-<div id="home">
+<div id="home"><div id="hic">
+  <a class="atla" href="#sablonlar" data-a="git:sablonlar">Şablonlara geç</a>
+  <canvas id="yildiz" aria-hidden="true"></canvas><canvas id="yildiz2" aria-hidden="true"></canvas>
+  <header id="bas"><div class="bar"><a class="logo" href="./" data-a="git:hic" aria-label="Türkova, başa dön"><img src="logo.webp" width="461" height="720" alt="">TÜRKOVA</a><nav aria-label="Sayfa"><a href="#sablonlar" data-a="git:sablonlar">Şablonlar</a><a href="#boyutlar" data-a="git:boyutlar">Boyutlar</a><a href="#araclar" data-a="git:araclar">Hızlı araçlar</a><a href="#sorular" data-a="git:sorular">Sorular</a></nav><claude-share></claude-share><button id="acc" data-a="acc" aria-label="Hesap" hidden></button></div></header>
   <section class="hero">
-    <div class="bar"><div class="logo"><img src="logo.webp" width="461" height="720" alt="">TÜRKOVA</div><claude-share></claude-share><button id="acc" data-a="acc" aria-label="Hesap" hidden></button></div>
-    <h1>Ne tasarlıyoruz?</h1>
+    <h1 id="bh">Ne tasarlıyoruz?</h1>
+    <p class="alt1">Afiş, davetiye, sunum, hikâye. Tarayıcında tasarla, ücretsiz indir.</p>
     <form id="ask" autocomplete="off"><label class="vh" for="q">Şablon ara ya da istediğin tasarımı anlat</label><span class="ico-q" data-i="magnifying-glass" style="display:contents"></span><input id="q" type="search" enterkeyhint="go" placeholder="Afiş, davetiye, çay…"><button class="btn" id="go" type="submit" hidden><span data-i="magic-wand" style="display:contents"></span>Tasarla</button></form>
     <div class="ideas" id="ideas"></div>
-    <svg class="edge" viewBox="0 0 3400 100" aria-hidden="true"><path d="M0 62q110-22 220 0t220 0 220 0 220 0 220 0 220 0 220 0 220 0 220 0 220 0C2290 44 2370 76 2377-2H2423C2430 76 2510 44 2600 62q110 22 220 0t220 0 220 0 220 0V101H0Z"/></svg>
-    <svg class="art" viewBox="0 0 300 260" aria-hidden="true"><g transform="translate(176 108) rotate(-116)"><path d="M-66-52C-110 6-70 104 6 96" fill="none" stroke="#0a0a0a" stroke-width="7" stroke-linecap="round"/><path d="M-78-66H78L60 74C58 90-58 90-60 74Z" fill="#d4af37"/><path d="M-78-66H-26C-26-10-32 50-40 85-54 83-59 80-60 74Z" fill="#a27d17"/><path d="M52-44 42 60" stroke="#f3dc95" stroke-width="9" stroke-linecap="round" opacity=".85"/><ellipse cy="-66" rx="80" ry="22" fill="#f3dc95"/><ellipse cy="-66" rx="69" ry="16" fill="#3a2806"/></g><path d="M92 72C108 94 112 128 122 156C129 176 134 192 134 216V1400H180V212C180 196 172 184 162 170C150 152 138 128 130 104C120 82 104 68 92 72Z" fill="var(--bg)"/></svg>
+    <svg class="art" viewBox="0 0 300 260" aria-hidden="true"><defs><linearGradient id="gokb" x1="0" y1="72" x2="0" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#d9f1ff"/><stop offset=".2" stop-color="#8fd0ff"/><stop offset=".55" stop-color="#4a9df2"/><stop offset="1" stop-color="#3f8fea"/></linearGradient></defs><g transform="translate(176 108) rotate(-116)"><path d="M-66-52C-110 6-70 104 6 96" fill="none" stroke="#a27d17" stroke-width="7" stroke-linecap="round"/><path d="M-78-66H78L60 74C58 90-58 90-60 74Z" fill="#d4af37"/><path d="M-78-66H-26C-26-10-32 50-40 85-54 83-59 80-60 74Z" fill="#a27d17"/><path d="M52-44 42 60" stroke="#f3dc95" stroke-width="9" stroke-linecap="round" opacity=".85"/><ellipse cy="-66" rx="80" ry="22" fill="#f3dc95"/><ellipse cy="-66" rx="69" ry="16" fill="#3a2806"/></g><path d="M92 72C108 94 112 128 122 156C129 176 134 192 134 216V1400H180V212C180 196 172 184 162 170C150 152 138 128 130 104C120 82 104 68 92 72Z" fill="url(#gokb)"/></svg><div class="isik" aria-hidden="true"></div>
   </section>
+  <div id="alt"><div id="atm" aria-hidden="true"></div>
   <main class="wrap">
     <section class="sec" id="mineS" hidden><div class="row"><h2>Tasarımların</h2></div><div class="side" id="mine"></div></section>
-    <section class="sec"><div class="row"><h2>Boş sayfayla başla</h2><button class="lnk" data-a="dac">Dosyadan aç</button></div><div class="side" id="fmts"></div></section>
-    <section class="sec"><div class="row"><h2 id="tH">Şablonlar</h2></div><div class="filt" id="filt"></div><div class="grid" id="tpls"></div><p class="none" id="tNone" hidden></p><p class="note" id="tNote"></p></section>
+    <section class="sec" id="boyutlar"><div class="row"><h2>Boş sayfayla başla</h2><button class="lnk" data-a="dac">Dosyadan aç</button></div><div class="side" id="fmts"></div></section>
+    <section class="sec" id="araclar"><div class="row"><h2>Hızlı araçlar</h2></div><div class="araclar" id="hizli"></div></section>
+    <section class="sec" id="sablonlar"><div class="row"><h2 id="tH">Şablonlar</h2></div><div class="filt" id="filt"></div><div class="grid" id="tpls"></div><p class="none" id="tNone" hidden></p><p class="note" id="tNote"></p></section>
+    <section class="sec sss" id="sorular"><div class="row"><h2>Sık sorulanlar</h2></div>
+      <details><summary>Türkova ücretli mi?<span data-i="caret-down" style="display:contents"></span></summary><p>Hayır. Şablonlar, öğeler ve indirme ücretsiz. İndirdiğin dosyaya filigran eklenmez.</p></details>
+      <details data-site><summary>Üye olmam gerekiyor mu?<span data-i="caret-down" style="display:contents"></span></summary><p>Hayır, girmeden de tasarlayıp indirebilirsin. O zaman tasarımların yalnızca o cihazda durur. Google hesabınla girersen telefonunda da bilgisayarında da karşına çıkar.</p></details>
+      <details><summary>Tasarımımı hangi türde indirebilirim?<span data-i="caret-down" style="display:contents"></span></summary><p>PNG, JPG ve PDF. Hareketli tasarımları, tarayıcın destekliyorsa video olarak da indirebilirsin. Birden çok sayfa varsa hepsi tek bir zip dosyasında gelir.</p></details>
+      <details><summary>Telefonda çalışır mı?<span data-i="caret-down" style="display:contents"></span></summary><p>Evet. Uygulama yüklemeden tarayıcıda açılır. Sürükleme, iki parmakla büyütme ve döndürme dokunarak çalışır.</p></details>
+      <details><summary>Tasarımımı başka birine düzenlenebilir hâlde verebilir miyim?<span data-i="caret-down" style="display:contents"></span></summary><p>Evet. Tasarımın üç noktasından “Dosya olarak sakla” de ve inen .turkova dosyasını gönder. Karşındaki “Dosyadan aç” ile açıp düzenleyebilir. Fotoğraflar dosyanın içindedir.</p></details>
+      <details data-sihir hidden><summary>Sihir nedir?<span data-i="caret-down" style="display:contents"></span></summary><p>Ne istediğini yazarsın, Claude senin için bir ilk tasarım çizer. Her parçasını sonradan değiştirebilirsin.</p></details>
+    </section>
   </main>
-</div>
+  <div id="bulut" aria-hidden="true"><img src="bulut.webp" srcset="bulut-k.webp 1200w, bulut.webp 2400w" sizes="(max-width:760px) 900px, 100vw" width="2400" height="732" alt="" loading="lazy" decoding="async"><svg id="jet" viewBox="0 0 620 60"><defs><linearGradient id="iz1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient></defs><path d="M0 33 510 29V33.500L0 35Z" fill="url(#iz1)"/><path d="M509 26 523 24 514 6H523L543 22 575 23C592 24 606 28 617 33 604 37 588 38 570 38L526 38 509 35Z" fill="#96162f"/><path d="M536 33 580 34 548 47H536L528 34Z" fill="#530817"/><path d="M574 23C584 20 594 22 599 27L577 27Z" fill="#d4af37"/></svg></div>
+  <footer id="dip"><svg viewBox="0 0 1440 76" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44C120 14 250 10 380 34S640 70 800 46 1090 4 1230 22 1390 52 1440 40V76H0Z"/></svg>
+    <div class="dg">
+      <div><a class="logo" href="./" data-a="git:hic" aria-label="Türkova, başa dön"><img src="logo.webp" width="461" height="720" alt="">TÜRKOVA</a><p>Afişten sunuma, tarayıcıda çalışan Türkçe tasarım aracı.</p></div>
+      <div><h2>Tasarla</h2><ul id="dtur"></ul></div>
+      <div><h2>Site</h2><ul><li><a href="#sablonlar" data-a="git:sablonlar">Şablonlar</a></li><li><a href="#araclar" data-a="git:araclar">Hızlı araçlar</a></li><li><a href="#sorular" data-a="git:sorular">Sık sorulanlar</a></li><li data-site><button data-a="paylas">Siteyi paylaş</button></li></ul></div>
+      <div data-site><h2>Bilgi</h2><ul><li><a href="/gizlilik">Gizlilik</a></li><li><a href="/kosullar">Kullanım koşulları</a></li><li><a href="/lisanslar.txt">Açık kaynak lisansları</a></li><li id="dilet" hidden></li></ul></div>
+    </div>
+    <div class="son"><span>© <span id="yil">2026</span> Türkova</span></div>
+  </footer>
+  </div>
+  <button id="yuk" data-a="git:hic" aria-label="Başa dön"><span data-i="arrow-up" style="display:contents"></span><span aria-hidden="true"><b id="yukm">400 km</b><i id="yukk" style="font-style:normal">Uzay</i></span></button>
+</div></div>
+<noscript><p style="padding:24px;text-align:center">Türkova’nın çalışması için tarayıcında JavaScript açık olmalı.</p></noscript>
 
 <!-- ================= Editör ================= -->
 <style>
@@ -172,5 +221,6 @@ dialog a{color:var(--altin2)}dialog a.mi{color:var(--ink);text-decoration:none}.
 <script src="kayit.js"></script>
 <script src="dosya.js"></script>
 <script src="uygulama.js"></script>
+<script src="gok.js"></script>
 </body>
 </html>
